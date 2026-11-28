@@ -40,6 +40,12 @@ def resolve_output_dir(argv):
 
 
 def main(argv):
+    # The bounty requires one line of 1-240 characters; enforce it at
+    # runtime instead of trusting the docstring, so a later edit to LINE
+    # that drifts out of range fails loudly instead of writing a bad entry.
+    if not 1 <= len(LINE) <= 240:
+        print(f"entry is {len(LINE)} chars, must be 1-240", file=sys.stderr)
+        return 1
     out_dir = resolve_output_dir(argv)
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
